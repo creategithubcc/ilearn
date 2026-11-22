@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <h1>{{ title }}</h1>
+    <a class="btn-ghost" href="/report">← 返回</a>
+  </header>
+
+  {% for sec in sections %}
+  <section class="report-section">
+    <h2>{{ sec.title }}</h2>
+    {% if sec.stats %}
+    <div class="grid report-stats">
+      {% for st in sec.stats %}
+      <div class="stat"><div class="v">{{ st.value }}</div><div class="k">{{ st.label }}</div></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {# 正文来自模型/用户素材：模板默认自动转义；换行交给 CSS pre-wrap，
+       不再手工拼 <br>（Jinja 的 Markup.replace 会把它转成字面量 &lt;br&gt;）。 #}
+    <div class="markdown report-body">{{ sec.body }}</div>
+  </section>
+  {% else %}
+  <p class="muted">（报告为空）</p>
+  {% endfor %}
+</section>
+{% endblock %}

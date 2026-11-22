@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}设置 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <div>
+      <h1>设置</h1>
+    </div>
+    <div class="row">
+      <span class="dot dot-warn" id="llmDot"></span>
+      <span class="muted small" id="llmState">读取中…</span>
+    </div>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-settings"/></svg>
+    <p>所有需要大模型的功能（建图、造题、判分、面试）都依赖这里的配置。</p>
+    <ul class="help-list">
+      <li>兼容 OpenAI 协议的任何端点：OpenAI / DeepSeek / Moonshot / vLLM / Ollama。</li>
+      <li><b>填完先点「测试连接」再保存</b>。</li>
+      <li>不填 key 时走 Echo 离线模式，全链路照样能跑但没有真实内容。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="accountCard">
+    <h3>账号</h3>
+    <p class="muted small">改密码后当前登录会自动换成新凭证，其它设备上的旧登录随即失效。</p>
+    <form id="pwdForm" class="form">
+      <label class="field">
+        <span class="label">当前密码</span>
+        <input type="password" id="pwdOld" autocomplete="current-password">
+      </label>
+      <label class="field">
+        <span class="label">新密码</span>
+        <input type="password" id="pwdNew" autocomplete="new-password" placeholder="至少 8 位">
+      </label>
+      <label class="field">
+        <span class="label">确认新密码</span>
+        <input type="password" id="pwdNew2" autocomplete="new-password">
+      </label>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-primary" type="submit">修改密码</button>
+        <span id="pwdResult" class="muted small">—</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" id="adminLlmCard" hidden>
+    <h3>系统默认配置（仅管理员）</h3>
+    <p class="muted small">改动对全站生效。</p>
+    <form id="llmForm" class="form">
+      <label class="field">
+        <span class="label">Provider</span>
+        <select id="llmProvider">
+          <option value="echo">echo（离线占位）</option>
+          <option value="openai">openai（兼容协议）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="label">Base URL</span>
+        <input type="text" id="llmBaseUrl" placeholder="https://api.openai.com/v1">
+      </label>
+      <label class="field">
+        <span class="label">Model</span>
+        <input type="text" id="llmModel" placeholder="gpt-4o-mini">
+      </label>
+      <label class="field">
+        <span class="label">Temperature</span>
+        <input type="number" id="llmTemperature" step="0.1" min="0" max="2" placeholder="0.2">
+      </label>
+      <label class="field">
+        <span class="label">推理强度</span>
+        <select id="llmEffort">
+          <option value="low">low（推荐，省约 70% 输出 token）</option>
+          <option value="medium">medium</option>
+          <option value="high">high（最强，最费）</option>
+          <option value="none">none（不发送该参数，端点不支持时选它）</option>
+        </select>
+      </label>
+      <div class="field-inline">
+        <span class="label">密钥状态</span>
+        <span class="muted small" id="sysKeyState">—</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-primary" type="submit">保存</button>
+        <select id="sysTestProfile" aria-label="测试档位">
+          <option value="main">测管理员档</option>
+          <option value="guest">测注册用户档</option>
+        </select>
+        <button id="btnLlmTest" class="btn-ghost" type="button">测试连接</button>
+        <span id="llmTestResult" class="muted small">—</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>模型用量</h3>
+      <div class="seg" id="usageSeg" role="group" aria-label="区间">
+        <button class="seg-btn is-on" data-days="14">14 天</button>
+        <button class="seg-btn" data-days="30">30 天</button>
+        <button class="seg-btn" data-days="90">90 天</button>
+      </div>
+    </div>
+    <div class="kpis kpis-3" id="usageKpis">
+      <div class="kpi"><div class="kpi-label">调用次数</div><div class="kpi-value">—</div><div class="kpi-note">区间内</div></div>
+      <div class="kpi"><div class="kpi-label">平均耗时</div><div class="kpi-value">—</div><div class="kpi-note">毫秒</div></div>
+      <div class="kpi"><div class="kpi-label">失败</div><div class="kpi-value">—</div><div class="kpi-note">连接/格式错误</div></div>
+    </div>
+    <div class="chart chart-sm" id="usageChart">
+      <div class="empty"><p>还没有调用记录。</p></div>
+    </div>
+    <div class="feed" id="usageRecent"></div>
+  </div>
+
+  <div class="card" id="engineCard" hidden>
+    <h3>后台引擎</h3>
+    <form id="engineForm" class="form">
+      <label class="field-inline">
+        <span class="label">启用后台引擎</span>
+        <input type="checkbox" id="engineEnabled" checked>
+      </label>
+      <label class="field">
+        <span class="label">心跳（秒）</span>
+        <input type="number" id="engineHeartbeat" value="600">
+      </label>
+      <label class="field">
+        <span class="label">worker 数</span>
+        <input type="number" id="engineWorkers" value="3">
+      </label>
+      <button class="btn-primary" type="submit">保存</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}术语图谱 · ilearn{% endblock %}
+
+{% block content %}
+<section class="wide">
+  <header class="page-head">
+    <h1>术语图谱</h1>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-map"/></svg>
+    <p>这是<b>术语知识谱系挖掘</b>：给定种子（如「具身智能」），生成一批相关专业名词并挖出知识关联。</p>
+    <ul class="help-list">
+      <li><b>往前（奠基）</b>：什么概念支撑了它（大模型 → 具身智能）。</li>
+      <li><b>往后（衍生）</b>：它又引出什么（具身智能 → 世界模型 → RSI）。</li>
+      <li>三个滑块分别控制<b>广度</b>、<b>往前挖</b>与<b>往后挖</b>的步数；点击节点看解释。</li>
+    </ul>
+  </div>
+
+  <!-- 控制面板 -->
+  <div class="card">
+    <div class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <label class="field" style="flex:1;min-width:240px">
+        <span class="label">种子术语</span>
+        <input id="seedInput" type="text" placeholder="例如：具身智能 / 注意力机制 / 差分隐私" autocomplete="off">
+      </label>
+      <button class="btn-primary" id="btnGenerate">生成图谱</button>
+    </div>
+
+    <div class="term-controls">
+      <div class="ctrl">
+        <div class="row" style="justify-content:space-between">
+          <span class="label">广度（相关术语数）</span><span class="ctrl-val" id="valBreadth">8</span>
+        </div>
+        <input type="range" id="rngBreadth" min="2" max="8" value="8">
+      </div>
+      <div class="ctrl">
+        <div class="row" style="justify-content:space-between">
+          <span class="label">往前挖（奠基，步）</span><span class="ctrl-val" id="valBack">2</span>
+        </div>
+        <input type="range" id="rngBack" min="0" max="4" value="2">
+      </div>
+      <div class="ctrl">
+        <div class="row" style="justify-content:space-between">
+          <span class="label">往后挖（衍生，步）</span><span class="ctrl-val" id="valFwd">2</span>
+        </div>
+        <input type="range" id="rngFwd" min="0" max="4" value="2">
+      </div>
+    </div>
+
+    <div class="muted small" id="genStatus" style="margin-top:10px">就绪。</div>
+  </div>
+
+  <!-- 图谱 -->
+  <div class="card" id="graphCard" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h3 id="graphTitle">知识谱系</h3>
+      <div class="legend">
+        <button class="btn-ghost small" type="button" id="btnRelayout">重新布局</button>
+        <span class="legend-item"><i class="lg lg-prereq"></i>前置 / 奠基</span>
+        <span class="legend-item"><i class="lg lg-leads"></i>引出 / 衍生</span>
+        <span class="legend-item"><i class="lg lg-center"></i>种子</span>
+      </div>
+    </div>
+    <!-- 加入学习舱：勾选图谱里的概念，落到新建专题或已有主题 -->
+    <div class="term-adopt" id="adoptBar" hidden>
+      <div class="row adopt-actions" id="adoptActions" style="align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn-ghost" type="button" id="btnAdoptAll">全选</button>
+        <select id="adoptRing" aria-label="按距离批量选择"><option value="">按距离选…</option></select>
+        <button class="btn-ghost" type="button" id="btnAdoptClear">清空</button>
+        <span class="muted small" id="adoptCount">已选 0 个</span>
+        <span style="flex:1"></span>
+        <select id="adoptTopic" aria-label="加入哪个主题"></select>
+        <button class="btn-primary" type="button" id="btnAdopt">加入学习舱</button>
+      </div>
+      <div class="muted small" id="adoptStatus" style="margin-top:6px"></div>
+    </div>
+
+    <div class="term-graph" id="termGraph">
+      <div class="term-viewport" id="termViewport">
+        <div class="term-canvas" id="termCanvas">
+          <svg class="term-edges" id="termEdges" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowPre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--faint)"></path>
+            </marker>
+            <marker id="arrowLead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"></path>
+            </marker>
+          </defs>
+        </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 历史 -->
+  <div class="card">
+    <h3>历史图谱</h3>
+    <div id="historyList" class="term-history"><div class="muted small">读取中…</div></div>
+  </div>
+</section>
+
+<!-- 节点详情抽屉 -->
+<aside class="term-drawer" id="termDrawer" hidden>
+  <button class="term-drawer-close" id="drawerClose" aria-label="关闭">✕</button>
+  <div class="term-drawer-name" id="drawerName"></div>
+  <div class="term-drawer-side" id="drawerSide"></div>
+  <div class="term-drawer-desc" id="drawerDesc"></div>
+</aside>
+<div class="term-drawer-mask" id="drawerMask" hidden></div>
+{% endblock %}

@@ -1,0 +1,12 @@
+# 核心依赖（Flask 自带 itsdangerous / Jinja / Werkzeug）
+Flask>=3.0
+SQLAlchemy>=2.0
+
+# 登录密码哈希（bcrypt，与 ARTEX 的做法一致）
+bcrypt>=4.0
+
+# 可选：MySQL 支持（SQLite 不需要装任何东西）
+# PyMySQL>=1.1
+
+# 可选：生产级 WSGI 服务器（开发用 Flask 内置即可）
+# waitress>=3.0

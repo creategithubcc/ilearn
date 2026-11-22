@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}开始 · ilearn{% endblock %}
+
+{% block content %}
+<section class="page start-page">
+
+  <!-- 常驻入口：引导走完 / 地图生成失败被卡在「还没有概念」时，随时能再开一个新主题 -->
+  <div class="row" style="justify-content:flex-end; margin-bottom:10px">
+    <button class="btn-ghost btn-sm" id="btnNewTopic" type="button">＋ 新建另一个主题</button>
+  </div>
+
+  <!-- 步骤 0：输入一句话 -->
+  <div class="start-step" id="step0">
+    <div class="start-hero">
+      <div class="start-tag">首次使用</div>
+      <h1>你想学什么？</h1>
+      <div class="page-help" hidden>
+        <p><b>学新主题</b>用一句话说清想学的领域，系统据此生成地图，再做摸底和计划。</p>
+        <ul class="help-list">
+          <li><b>目标</b>决定生成哪一类知识点：全貌 / 论文术语 / 选型对比 / 动手步骤，各有对应提示词。</li>
+          <li><b>知识点数</b>决定这张地图生成多少个知识点，可选 10 / 20 / 30 个。</li>
+        </ul>
+        <p class="help-tip">地图只搭结构，不替你下结论；之后靠摸底自报校准掌握度。</p>
+      </div>
+      <div class="start-ask">
+        <input id="startInput" type="text" autocomplete="off"
+               placeholder="例：我想搞懂大模型微调 · 扩散模型 · React 源码 · …">
+        <button class="btn-primary" id="btnStartGo">开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 1：确认主题 -->
+  <div class="start-step" id="step1" hidden>
+    <div class="card start-card">
+      <h2>确认主题</h2>
+      <label class="field">
+        <span class="label">主题名</span>
+        <input type="text" id="topicName" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="label">目标（决定生成哪些知识点）</span>
+        <select id="goalType">
+          <option value="general" selected>通用入门（不限领域）</option>
+          <option value="map">画地图（先看清全貌）</option>
+          <option value="paper">看懂论文 / 长文</option>
+          <option value="selection">做技术选型</option>
+          <option value="project">上手做项目</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="label">这次生成多少知识点</span>
+        <div class="seg" id="countSeg" role="group" aria-label="知识点数量">
+          <button class="seg-btn" data-count="10">10 个</button>
+          <button class="seg-btn is-on" data-count="20">20 个</button>
+          <button class="seg-btn" data-count="30">30 个</button>
+        </div>
+      </label>
+      <div class="row">
+        <button class="btn-primary" id="btnTopicOk">建地图</button>
+        <button class="btn-ghost" data-step="0">回去改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 2：建图中 -->
+  <div class="start-step" id="step2" hidden>
+    <div class="card start-card">
+      <h2>正在深挖地图…</h2>
+      <div class="progress"><div class="progress-bar" id="mapBar"></div></div>
+      <p class="muted small" id="mapStatus">正在拆分切面、逐个提取概念，大约 30-60 秒。</p>
+    </div>
+  </div>
+
+  <!-- 步骤 3：摸底自报 -->
+  <div class="start-step" id="step3" hidden>
+    <div class="card start-card">
+      <h2>摸底：这几个概念你了解多少？</h2>
+      <p class="muted small">诚实自报即可。</p>
+      <div class="diag-list" id="diagList"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn-primary" id="btnDiagDone">提交，生成体检报告</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 4：体检报告（先做 30 秒校准，再出报告） -->
+  <div class="start-step" id="step4" hidden>
+    <div class="card start-card">
+      <h2>学习体检报告</h2>
+
+      <!-- 30 秒校准：自报「能讲清/能应用」是最容易过度自信的两档 -->
+      <div id="calibBox" hidden>
+        <p class="muted small" style="margin-top:4px">
+          你自报了「能讲清」或「能应用」。先用一句话答下面两题 —— 答不上来就降一档，
+          这样后面的计划和免修才不是自欺欺人。
+        </p>
+        <div id="calibList"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" id="btnCalibDone">提交验证</button>
+          <button class="btn-ghost" id="btnCalibSkip">跳过，按自报算</button>
+        </div>
+      </div>
+
+      <div id="checkupBody">
+        <div class="kpis kpis-4" id="checkupKpis"></div>
+        <div class="checkup-list" id="checkupList"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" id="btnMakePlan">看看接下来怎么学</button>
+          <button class="btn-ghost" id="btnBackDiag">回去改自报</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 5：完成 -->
+  <div class="start-step" id="step5" hidden>
+    <div class="card start-card start-done">
+      <div class="empty-icon done-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+      <h2>就绪，开始学吧</h2>
+      <p class="muted" id="doneText">地图和计划已就绪。</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn-primary" href="/study">去学习舱学第一个概念</a>
+        <a class="btn-ghost" href="/">看总览</a>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

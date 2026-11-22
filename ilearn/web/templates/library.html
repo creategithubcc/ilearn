@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}资料库 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <h1>资料库</h1>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-library"/></svg>
+    <p><b>资料库</b>是「长文档读不完」的解法：把文件丢进来，系统替你读完、提炼知识点，并在<b>学习舱新建一个专属主题</b>。</p>
+    <ul class="help-list">
+      <li><b>上传后会发生什么</b>：解析分段 → 提炼结论 → 归纳知识地图 → 按资料出题 → 准备面试素材，全部后台自动完成。</li>
+      <li><b>然后去哪</b>：切换到新建的主题，在学习舱听讲解、练习、模拟面试——和普通主题完全一样，只是知识来自你的资料，而不是模型自己编的。</li>
+      <li><b>一份资料 = 一个主题</b>：资料不会被塞进已有主题，也就不会污染别的主题。对话内容不进资料库。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>上传资料</h3>
+    <p class="muted small">每份资料会新建一个学习舱主题，用的是文件名。单份上限 20MB，只收 txt / md。</p>
+    <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="上传 txt 或 md 文件">
+      <svg class="icon"><use href="#i-library"/></svg>
+      <div>把 <b>txt / md</b> 拖到这里，或点击选择</div>
+      <div class="muted small">上传后自动读、自动提炼，并建好可学的主题</div>
+    </div>
+    <input type="file" id="uploadFile" name="file" accept=".txt,.md,.markdown" hidden>
+    <div class="muted small" id="uploadHint" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card" id="pipelineCard" hidden>
+    <h3>处理进度</h3>
+    <div class="muted small" id="pipelineTitle">—</div>
+    <ol class="steps" id="pipelineSteps"></ol>
+    <div class="muted small" id="pipelineStats" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:10px">
+      <a class="btn-primary btn-sm" href="/study">去学习舱学这个主题</a>
+      <span class="muted small">提炼完成后就能听讲解、练习、模拟面试</span>
+    </div>
+    <div class="row" id="pipelineActions" hidden style="margin-top:8px">
+      <button class="btn-ghost btn-sm" id="btnRerunFailed">从失败阶段重跑</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>本主题的资料</h3>
+    <ul class="list" id="sourceList"><li class="muted">（还没有资料）</li></ul>
+    <div class="muted small" id="coverage" style="margin-top:8px">覆盖率：—</div>
+  </div>
+</section>
+{% endblock %}

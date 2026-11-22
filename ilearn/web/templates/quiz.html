@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ concept.name }} · 测验 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <!-- URL 里可能是「名字」这种友好链接，但下游接口都按真实 id 工作，这里把真实 id 注入页面 -->
+  <input type="hidden" id="realCid" value="{{ concept.id }}">
+  <header class="page-head">
+    <div>
+      <div class="muted small">
+        <a href="/practice" id="btnBackList">← 概念列表</a>{% if topic.name %} · {{ topic.name }}{% endif %}
+      </div>
+      <h1>{{ concept.name }}</h1>
+      <div class="muted small">{{ concept.one_line or "（这个概念还没有一句话说明）" }}</div>
+    </div>
+  </header>
+
+  <!-- 概念信息卡 -->
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div style="min-width:200px">
+        <div class="muted small">掌握度</div>
+        <div><b id="masteryNow">—</b> <span class="muted small" id="masteryState"></span></div>
+        <div class="mastery-bar is-wide" style="margin-top:6px">
+          <span class="mastery-fill" id="masteryFill" style="width:0%"></span>
+        </div>
+        <div class="muted small" id="nextReview" style="margin-top:4px"></div>
+      </div>
+      <div>
+        <div class="muted small">上次成绩</div>
+        <div><b id="lastScore">—</b></div>
+        <div class="muted small" id="lastAt"></div>
+      </div>
+    </div>
+    {% if concept.why %}<div class="muted small" style="margin-top:8px">为什么重要：{{ concept.why }}</div>{% endif %}
+    {% if concept.verify %}<div class="muted small" style="margin-top:4px">验证问题：{{ concept.verify }}</div>{% endif %}
+    <div class="row" style="margin-top:10px">
+      <span class="label">自报</span>
+      <button class="sr-btn" data-state="0">没听过</button>
+      <button class="sr-btn" data-state="1">听过</button>
+      <button class="sr-btn" data-state="2">能讲清</button>
+      <button class="sr-btn" data-state="3">能应用</button>
+    </div>
+  </div>
+
+  <!-- 题库卡 -->
+  <div class="card">
+    <h3>题库</h3>
+    <div class="muted small" id="bankLine">读取中…</div>
+    <div class="row" style="margin-top:8px">
+      <span class="label">题数</span>
+      <input id="perConcept" type="number" value="3" min="1" max="6" style="width:64px">
+      <button class="btn-primary" id="btnBuildBank">只给这个概念生成题库</button>
+      <span class="muted small" id="bankPending"></span>
+    </div>
+    <div class="muted small" style="margin-top:6px">每个概念最多 6 道（按上面的题数生成）</div>
+  </div>
+
+  <!-- 测验区 -->
+  <div class="card" id="quizCard">
+    <div id="quizIntro">
+      <h3>开始测验</h3>
+      <div class="row" style="margin-top:10px">
+        <span class="label">题数</span>
+        <input id="quizSizeInput" type="number" value="4" min="1" max="8" style="width:64px">
+        <button class="btn-primary" id="btnStartQuiz">开始测验</button>
+      </div>
+      <div class="muted small" style="margin-top:6px" id="quizHint"></div>
+    </div>
+
+    <div id="quizRun" hidden>
+      <div class="muted small" id="quizProgress"></div>
+      <h2 class="stem" id="qStem">—</h2>
+      <div id="qOptions"></div>
+      <textarea id="qAnswer" rows="3" placeholder="用自己的话作答" hidden></textarea>
+      <div class="confidence">
+        <span class="label">你的把握</span>
+        <label><input type="radio" name="qconf" value="0.2"> 低</label>
+        <label><input type="radio" name="qconf" value="0.5" checked> 中</label>
+        <label><input type="radio" name="qconf" value="0.9"> 高</label>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnAnswer">提交本题</button>
+        <button class="btn-ghost" id="btnQuitQuiz">结束测验</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 小结 -->
+  <div class="card" id="summaryCard" hidden>
+    <h3>本次小结</h3>
+    <div id="summaryBody"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-primary" id="btnAgain">再练一套</button>
+      <button class="btn-ghost" id="btnDrill">加练单题</button>
+      <a class="btn-ghost" href="/study">回学习舱重听</a>
+    </div>
+  </div>
+
+  <!-- 历史作答 -->
+  <div class="card">
+    <h3>历史作答</h3>
+    <div id="historyList" class="muted small">读取中…</div>
+  </div>
+</section>
+{% endblock %}

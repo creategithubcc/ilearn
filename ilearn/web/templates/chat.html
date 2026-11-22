@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}对话 · ilearn{% endblock %}
+
+{% block content %}
+<section class="chat-page">
+  <aside class="conv-panel">
+    <button class="btn-primary conv-new" id="btnNewConv">+ 新建对话</button>
+    <div class="conv-list" id="convList">
+      <div class="empty small"><p>还没有对话</p></div>
+    </div>
+  </aside>
+
+  <div class="conv-main">
+    <header class="conv-head">
+      <div>
+        <h1 id="convTitle">对话</h1>
+        <div class="muted small" id="convMeta">选一个会话，或新建</div>
+      </div>
+      <div class="row">
+        <div class="seg" id="modeSeg" role="group" aria-label="回答模式">
+          <button class="seg-btn" data-mode="quick">快问</button>
+          <button class="seg-btn is-on" data-mode="deep">深讲</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-help" id="convSourceNote" hidden>
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <p><b>对话</b>负责自由探索：用模型自身知识想问什么问什么。</p>
+      <ul class="help-list">
+        <li>对话是独立的，不会进资料库 —— 想要有资料依据的学习，去<b>资料库</b>上传自己的文件。</li>
+        <li>右上角可切换<b>快问</b>（三句内给结论）与<b>深讲</b>（结论 → 机制 → 证据 → 边界）。</li>
+      </ul>
+    </div>
+
+    <div class="conv-body" id="convBody">
+      <div class="empty conv-empty">
+        <div class="empty-icon"><svg class="icon"><use href="#i-chat"/></svg></div>
+        <p>开始一段对话</p>
+      </div>
+    </div>
+
+    <form class="conv-composer" id="convForm">
+      <textarea id="convInput" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+      <button class="btn-primary btn-icon" type="submit" title="发送" aria-label="发送">
+        <svg class="icon"><use href="#i-send"/></svg>
+      </button>
+      <button class="btn-ghost btn-icon" type="button" id="btnStopConv" hidden title="停止生成" aria-label="停止生成">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </form>
+    <div class="conv-foot muted small">
+      <span>Enter 发送 · Shift+Enter 换行</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

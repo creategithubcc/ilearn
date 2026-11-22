@@ -1,0 +1,26 @@
+# 运行时数据：数据库、备份、导出、日志等的配置
+data/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.bak-*
+*.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# 日志
+*.log

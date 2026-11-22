@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}模拟面试 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow interview">
+  <header class="page-head">
+    <h1>模拟面试</h1>
+    <div class="muted small" id="interviewTimer"></div>
+  </header>
+
+  <div class="page-help" id="interviewGuide" hidden>
+    <svg class="icon"><use href="#i-interview"/></svg>
+    <p><b>模拟面试</b>是综合检验：面试官只提问、只追问，全程不讲解、不给答案。</p>
+    <ul class="help-list">
+      <li>回答有漏洞就顺着往下钻，「从第几层追问开始崩」就是你的知识深度。</li>
+      <li><b>说「不知道」不扣分</b>，直接换线，比硬编强。</li>
+      <li>结束后 30 秒内出复盘报告（统计 + 亮点 + 硬伤 + 下一步），并存进「报告」页。</li>
+    </ul>
+  </div>
+
+  <!-- 开场：选场景 + 讲清规则 -->
+  <div class="card setup" id="interviewSetup">
+    <h3>开始一场面试</h3>
+    <div class="muted small" style="margin-bottom:10px">约 10-25 分钟</div>
+    <div class="row">
+      <label class="field" style="flex:1">
+        <span class="label">场景</span>
+        <select id="scene">
+          <option selected>通用理解面</option>
+          <option>技术选型面</option>
+          <option>论文理解面</option>
+          <option>系统设计面</option>
+          <option>项目深挖面</option>
+          <option>快问快答压力面</option>
+        </select>
+      </label>
+      <label class="field" style="flex:1">
+        <span class="label">难度</span>
+        <select id="difficulty">
+          <option>入门</option>
+          <option selected>中等</option>
+          <option>困难</option>
+        </select>
+      </label>
+      <label class="field" style="flex:1">
+        <span class="label">压力</span>
+        <select id="pressure">
+          <option>低</option>
+          <option selected>中</option>
+          <option>高</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn-primary" id="btnStartInterview">开始面试</button>
+  </div>
+
+  <!-- 面试中 -->
+  <div class="chat" id="interviewLog" hidden></div>
+
+  <form class="composer" id="interviewForm" hidden>
+    <input type="text" id="interviewInput" placeholder="你的回答（结论 + 理由 + 边界）…" autocomplete="off">
+    <button class="btn-ghost btn-icon" type="button" id="btnMic" hidden title="语音输入" aria-label="语音输入">
+      <svg class="icon"><use href="#i-mic"/></svg>
+    </button>
+    <button class="btn-ghost" type="button" id="btnUnknown">不知道</button>
+    <button class="btn-primary" type="submit">提交</button>
+    <button class="btn-ghost" type="button" id="btnEndInterview">结束面试</button>
+  </form>
+
+  <!-- 复盘 -->
+  <div class="card" id="interviewReport" hidden>
+    <h3>复盘报告</h3>
+    <div id="reportBody"></div>
+    <div class="row" style="margin-top:10px">
+      <a class="btn-ghost btn-sm" href="/report">去「报告」页查看 / 导出 →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

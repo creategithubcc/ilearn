@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}报告 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <h1>报告</h1>
+    <div class="actions-inline">
+      <button class="btn-primary" id="btnGenReport">生成本主题报告</button>
+    </div>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-report"/></svg>
+    <p><b>报告</b>把主题的学习数据组装成可导出的文档。</p>
+    <ul class="help-list">
+      <li>内容包含概念清单、<b>学习概览、优先补强、最近练习、常见误解</b>。</li>
+      <li>模拟面试的复盘也存放在这里。</li>
+      <li>点「生成」用左上角当前主题的数据现组装一份，可导出 Markdown。</li>
+    </ul>
+  </div>
+
+  <ul class="list" id="reportList">
+    {% for r in reports %}
+    <li class="list-item">
+      <a href="/report/{{ r.id }}">{{ r.title }}</a>
+      <span class="tag">{{ r.type }}</span>
+      <a class="btn-ghost small" href="/api/reports/{{ r.id }}/markdown">导出 Markdown</a>
+    </li>
+    {% else %}
+    <li class="muted">
+      还没有报告。{% if not g.get('uid') %}登录后可以看到你自己的报告。{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

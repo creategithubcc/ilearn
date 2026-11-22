@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}学习舱 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <h1 id="studyTitle">学习舱</h1>
+    <div class="row">
+      <div class="seg" role="group" aria-label="模式">
+        <button class="seg-btn" data-mode="quick">快问</button>
+        <button class="seg-btn is-on" data-mode="deep">深讲</button>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnExportStudy" title="把本主题的问答导出成 Markdown">导出 MD</button>
+      <button class="btn-ghost btn-sm" id="btnClearStudy" title="清空本主题的学习舱记录">清空记录</button>
+    </div>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-study"/></svg>
+    <p><b>学习舱</b>按学习队列带你系统学：进来自动开讲今天该学的术语，流式输出。</p>
+    <p class="muted small">学习舱是「有主题才讲课」的：先新建或选中一个主题。没有主题时不能在这里开聊 —— 想自由提问请用<b>「对话」</b>页。</p>
+    <ul class="help-list">
+      <li><b>每个术语一个独立对话</b>：讲完给几个「接着问」选项，也可以直接输入追问，模型只顺着当前术语讲。</li>
+      <li>点「下一个」按顺序开下一个术语的新对话，不能跳着学；已讲过的可以随时切回接着问。</li>
+      <li>生成中点「停止」会掐断，已生成的部分保留。</li>
+    </ul>
+  </div>
+
+  <!-- 今日学习队列：逐个术语讲，讲完点「下一个」 -->
+  <div class="card" id="nextLessonCard" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="muted small" id="lessonProgress">今日待学</div>
+        <b id="nextLessonName" style="font-size:15px">—</b>
+        <div class="muted small" id="nextLessonLine"></div>
+      </div>
+      <button class="btn-primary" id="btnLearnNext">下一个 →</button>
+    </div>
+    <div class="lesson-queue" id="lessonQueue"></div>
+  </div>
+
+  <div class="chat study-log" id="chatLog"></div>
+
+  <form class="composer" id="chatForm">
+    <input type="text" id="chatInput" placeholder="围绕当前主题追问（更自由的聊天请去「对话」页）" autocomplete="off">
+    <button class="btn-primary" type="submit">发送</button>
+    <button class="btn-ghost" type="button" id="btnStopStudy" hidden title="停止生成">停止</button>
+  </form>
+
+  <p class="muted small"><code>Enter</code> 提交</p>
+</section>
+{% endblock %}

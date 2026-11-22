@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}练习 · ilearn{% endblock %}
+
+{% block content %}
+<section class="narrow">
+  <header class="page-head">
+    <h1>练习</h1>
+    <div class="muted small" id="practiceProgress"></div>
+  </header>
+
+  <div class="page-help" hidden>
+    <svg class="icon"><use href="#i-map"/></svg>
+    <p>这一页回答一个问题：<b>学到没有</b>。</p>
+    <ul class="help-list">
+      <li>下面是概念的掌握度地图，<b>点一个概念进它的测验</b>（一套卷 + 小结）。</li>
+      <li>也可以直接做<b>到期复验</b>（遗忘曲线）或<b>主题综合测验</b>（跨概念，看会不会用）。</li>
+    </ul>
+  </div>
+
+  <!-- 每日随机小测 -->
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h3>每日随机小测</h3>
+        <div class="muted small" id="entryInfo">读取中…</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <span class="label">今天考几题</span>
+      <div class="seg" id="dailySizeSeg" role="group" aria-label="今日题数">
+        <button class="seg-btn" data-size="5">5 题</button>
+        <button class="seg-btn is-on" data-size="8">8 题</button>
+        <button class="seg-btn" data-size="15">15 题</button>
+      </div>
+      <button class="btn-primary btn-sm" id="btnDailyQuiz">开始今日小测</button>
+    </div>
+    <div class="muted small" style="margin-top:6px">
+      抽题按掌握度和你的自报加权：自报「没听过 / 听过讲不清」的概念被抽中的概率明显更高，
+      自报「能应用」的只偶尔抽查。同一天进来是同一套题，隔天才重抽。
+    </div>
+    <div class="row" style="margin-top:10px;align-items:center;gap:8px">
+      <button class="btn-ghost btn-sm" id="btnDueQuiz" title="按遗忘曲线，只考到期的概念">到期复验</button>
+      <button class="btn-ghost btn-sm" id="btnMixedQuiz" title="跨概念抽查，看会不会用">主题综合测验</button>
+      <span class="muted small">取题只读题库；题库不够时会提示先「整主题造题库」</span>
+    </div>
+  </div>
+
+  <!-- 综合 / 到期测验：运行区 -->
+  <div class="card" id="mixedCard" hidden>
+    <div class="muted small" id="mixedProgress"></div>
+    <h2 class="stem" id="mStem">—</h2>
+    <div id="mOptions"></div>
+    <textarea id="mAnswer" rows="3" placeholder="用自己的话作答"></textarea>
+    <div class="confidence">
+      <span class="label">你的把握</span>
+      <label><input type="radio" name="mconf" value="0.2"> 低</label>
+      <label><input type="radio" name="mconf" value="0.5" checked> 中</label>
+      <label><input type="radio" name="mconf" value="0.9"> 高</label>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="mSubmit">提交本题</button>
+      <button class="btn-ghost" id="mQuit">结束测验</button>
+    </div>
+  </div>
+
+  <div class="card" id="mixedSummary" hidden>
+    <h3>本次小结</h3>
+    <div id="mixedSummaryBody"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-primary btn-sm" id="mMixedAgain" title="今日题目固定">再做一遍今日小测</button>
+      <button class="btn-ghost btn-sm" id="mMixedDone">完成</button>
+    </div>
+  </div>
+
+  <!-- 概念掌握度地图：点行进它的测验 -->
+  <div class="card" id="mapPanel">
+    <div class="row" style="justify-content:space-between">
+      <h3>概念掌握度</h3>
+      <span class="muted small" id="mapMeta"></span>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:center">
+      <span class="label">每概念题数</span>
+      <input id="bankPerConcept" type="number" value="3" min="1" max="6" style="width:64px">
+      <button class="btn-ghost btn-sm" id="btnBuildBank">整主题造题库</button>
+      <span class="muted small" id="bankPending"></span>
+    </div>
+    <div class="routes" id="routes"></div>
+    <div id="noMapCard" hidden>
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <b>这个主题还没有概念地图</b>
+        </div>
+        <button class="btn-primary" id="btnBuildMap">补建地图</button>
+      </div>
+    </div>
+    <div class="tree" id="conceptTree"></div>
+  </div>
+</section>
+{% endblock %}
