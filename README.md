@@ -1,5 +1,7 @@
 # ilearn · 交互学习系统
 
+> 🚀 **在线体验：[https://iLearn.kurachan.vip](https://iLearn.kurachan.vip)** —— 不用部署，打开浏览器就能走一遍完整的学习流程。
+
 [中文](#中文文档) · [English](#english)
 
 一个可自托管的 AI 学习系统：上传资料后自动构建概念地图，再通过追问讲解、出题判分、复述与模拟面试，把「读过」变成「学会」。
@@ -128,6 +130,52 @@ python run.py
 | `/report` | 报告 | 生成领域报告与面试复盘 |
 | `/library` | 资料库 | 上传资料、查看处理进度、段落与覆盖率 |
 | `/settings` | 设置 | 我的模型、连通性自检、用量账本、引擎状态 |
+
+### 🖼️ 图文实例
+
+下面是一轮完整学习流程中的真实界面：先摸底，再按概念学习、做题，然后挖术语谱系、进模拟面试。
+
+**1. 总览：今天该学什么**
+
+![总览页：待复习、已掌握、学习趋势与今日计划](docs/images/主页.png)
+
+首页用 KPI 卡片汇总待复习概念、已掌握进度、连续天数与练习情况，下方是今日计划、学习趋势和最近活动。
+
+**2. 摸底：先说清自己会多少**
+
+![摸底页：对每个概念做四档自评](docs/images/摸底.png)
+
+建好主题后，逐个概念选择「没听过 / 听过讲不清 / 能讲清 / 能应用」。系统不假设你从零开始，而是按自报分层安排起点。
+
+**3. 学习体检报告：分层与下一步**
+
+![学习体验报告：待新学、需要 primer、能讲清、能应用四层](docs/images/体验.png)
+
+摸底结果被整理成待新学、需要 primer、能讲清、能应用四层，并给出每个概念的下一步建议；可以直接进入学习，也可以回去修改自报。
+
+**4. 学习舱：逐概念讲解、追问、复述**
+
+![学习舱：按概念讲解、追问与复述批改](docs/images/学习中.png)
+
+每个概念都有带证据的讲解，可以「换一个说法与难度」「更短」「展开全部」，继续追问或自己复述让系统批改，随时导出 Markdown。
+
+**5. 练习：做题、自评把握度、看掌握度**
+
+![练习页：单选作答、把握度自评与概念掌握度地图](docs/images/做题.png)
+
+按掌握度和自报权重抽题，作答后标注「低 / 中 / 高」把握度；下方按概念显示掌握度与免修进度，误区会写回后续题目。
+
+**6. 术语图谱：从一个种子挖出知识谱系**
+
+![术语图谱：以「大模型」为种子的前后向知识谱系](docs/images/种子挖掘.png)
+
+输入种子术语，调节广度与往前/往后的步数，力导向图展示相关概念，可拖动整理，也能把概念加入学习舱。
+
+**7. 模拟面试：场景化追问与复盘**
+
+![模拟面试：设置场景、难度、压力并进行追问作答](docs/images/面试.png)
+
+选择场景、难度与压力后开始面试，面试官会围绕你的回答逐层追问；支持语音、「不知道」和提交，结束后生成复盘报告。
 
 #### 数据存放位置
 
@@ -364,6 +412,52 @@ Quota is configured under `quota.char_budget` in `data/config.json` — the cumu
 | `/report` | Reports | Domain reports and interview debriefs |
 | `/library` | Library | Upload materials, track processing, view passages and coverage |
 | `/settings` | Settings | Model settings, connectivity check, usage ledger, engine status |
+
+### 🖼️ Screenshots
+
+A full learning loop in real screenshots: placement, concept-by-concept study, quizzes, term lineage, and a mock interview.
+
+**1. Overview: what to study today**
+
+![Overview: due reviews, mastered concepts, trends, and today's plan](docs/images/主页.png)
+
+KPI cards summarize due reviews, mastered progress, streaks, and practice. Below them are today's plan, learning trends, and recent activity.
+
+**2. Placement: say what you already know**
+
+![Placement: four-level self-assessment for each concept](docs/images/摸底.png)
+
+After creating a topic, rate each concept as "never heard / heard but can't explain / can explain / can apply". The starting point is based on your answers, not a blank slate.
+
+**3. Learning checkup report: levels and next steps**
+
+![Learning checkup report: to learn, needs primer, can explain, can apply](docs/images/体验.png)
+
+Placement results are grouped into four levels with a suggested next step for each concept. Continue straight into study, or go back and change your answers.
+
+**4. Study workspace: explain, follow up, recall**
+
+![Study workspace: concept explanation, follow-ups, and recall grading](docs/images/学习中.png)
+
+Each concept comes with evidence-backed explanation. Ask for a different analogy or a shorter version, follow up freely, grade your own recall, and export Markdown at any time.
+
+**5. Practice: quiz, confidence, mastery map**
+
+![Practice: multiple-choice, confidence rating, and concept mastery map](docs/images/做题.png)
+
+Questions are sampled by mastery and self-report. After answering, rate your confidence as low / medium / high; the mastery map below tracks each concept, and misconceptions feed back into later questions.
+
+**6. Term graph: lineage from one seed term**
+
+![Term graph: forward and backward lineage seeded with "large model"](docs/images/种子挖掘.png)
+
+Enter a seed term, tune breadth and forward/backward steps, and explore a draggable force-directed graph. Concepts can be added to the study workspace.
+
+**7. Mock interview: scenario follow-ups and debrief**
+
+![Mock interview: scenario, difficulty, pressure, and follow-up answers](docs/images/面试.png)
+
+Pick a scenario, difficulty, and pressure level, then answer layered follow-ups. Voice input, "I don't know", and submission are supported; a debrief is generated at the end.
 
 #### Data locations
 
