@@ -5,8 +5,8 @@ Thanks for helping improve iLearn. Issues and pull requests are welcome.
 ## Setup
 
 ```bash
-git clone https://github.com/creategithubcc/ilearn.git
-cd ilearn
+git clone https://github.com/creategithubcc/iLearn-ai-study-agent.git
+cd iLearn-ai-study-agent
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python run.py

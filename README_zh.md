@@ -1,13 +1,13 @@
-# ilearn · 交互学习系统
+# iLearn AI Study Agent · 交互学习系统
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/creategithubcc/ilearn/actions/workflows/ci.yml/badge.svg)](https://github.com/creategithubcc/ilearn/actions/workflows/ci.yml)
+[![CI](https://github.com/creategithubcc/iLearn-ai-study-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/creategithubcc/iLearn-ai-study-agent/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[English](README.md) · [在线体验](https://iLearn.kurachan.vip) · [提交 Issue](https://github.com/creategithubcc/ilearn/issues)
+[English](README.md) · [在线体验](https://iLearn.kurachan.vip) · [提交 Issue](https://github.com/creategithubcc/iLearn-ai-study-agent/issues)
 
-一个可自托管的 AI 学习系统：上传资料后自动构建概念地图，再通过追问讲解、出题判分、复述与模拟面试，把「读过」变成「学会」。
+iLearn AI Study Agent 是一个可自托管的 AI 学习系统：上传资料后自动构建概念地图，再通过追问讲解、出题判分、复述与模拟面试，把「读过」变成「学会」。
 
 > 得到的不是一个聊天框，而是一套会追问、会出题、会纠正你、能记住你哪里不会，并且尽量让每个结论都能追到原文的学习系统。
 
@@ -15,9 +15,9 @@
 
 ![总览页：待复习、已掌握、学习趋势与今日计划](docs/images/overview.png)
 
-## 为什么是 ilearn
+## 为什么是 iLearn
 
-|  | 通用聊天机器人 | Anki / 抽认卡 | ilearn |
+|  | 通用聊天机器人 | Anki / 抽认卡 | iLearn |
 |---|---|---|---|
 | 基于**你自己的**资料 | 手动复制粘贴 | 手动做卡 | 自动解析 → 结论与证据 → 概念地图 |
 | 检验是否真的学会 | 只回答，不判分 | 只考回忆 | 出题判分、复述批改、把握度与校准度 |
@@ -53,8 +53,8 @@
 ### 方式一：Docker Compose（推荐）
 
 ```bash
-git clone https://github.com/creategithubcc/ilearn.git
-cd ilearn
+git clone https://github.com/creategithubcc/iLearn-ai-study-agent.git
+cd iLearn-ai-study-agent
 docker compose up -d --build
 ```
 
@@ -271,7 +271,7 @@ location / {
 
 #### 关于 ARTEX
 
-ilearn 在设计与工程实现上参考过 **ARTEX** 项目的部分思路。ARTEX 的原作者目前已经将项目闭源，这里郑重向原作者致谢。
+iLearn 在设计与工程实现上参考过 **ARTEX** 项目的部分思路。ARTEX 的原作者目前已经将项目闭源，这里郑重向原作者致谢。
 
 具体参考的是这些方向：
 

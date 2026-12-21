@@ -1,13 +1,13 @@
-# iLearn
+# iLearn AI Study Agent
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/creategithubcc/ilearn/actions/workflows/ci.yml/badge.svg)](https://github.com/creategithubcc/ilearn/actions/workflows/ci.yml)
+[![CI](https://github.com/creategithubcc/iLearn-ai-study-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/creategithubcc/iLearn-ai-study-agent/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Turn your notes into concept maps, quizzes, and mock interviews — with every conclusion traceable back to your source.**
+**iLearn AI Study Agent turns your notes into concept maps, quizzes, and mock interviews — with every conclusion traceable back to your source.**
 
-[中文文档](README_zh.md) · [Live demo](https://iLearn.kurachan.vip) · [Report an issue](https://github.com/creategithubcc/ilearn/issues)
+[中文文档](README_zh.md) · [Live demo](https://iLearn.kurachan.vip) · [Report an issue](https://github.com/creategithubcc/iLearn-ai-study-agent/issues)
 
 > This is not another chat box. iLearn asks you questions, quizzes you, corrects you, remembers where you struggle, and tries to trace every conclusion back to your material.
 
@@ -44,8 +44,8 @@ Self-hosted · Works with any OpenAI-compatible endpoint (Ollama, DeepSeek, Zhip
 ### Docker Compose (recommended)
 
 ```bash
-git clone https://github.com/creategithubcc/ilearn.git
-cd ilearn
+git clone https://github.com/creategithubcc/iLearn-ai-study-agent.git
+cd iLearn-ai-study-agent
 docker compose up -d --build
 ```
 
