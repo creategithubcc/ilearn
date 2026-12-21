@@ -1,0 +1,18 @@
+services:
+  ilearn:
+    build: .
+    image: ilearn:local
+    container_name: ilearn
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      ILEARN_SECRET_KEY: ${ILEARN_SECRET_KEY:-}
+      ILEARN_INIT_TOKEN: ${ILEARN_INIT_TOKEN:-}
+      ILEARN_TRUST_PROXY: ${ILEARN_TRUST_PROXY:-0}
+      ILEARN_LLM_PROVIDER: ${ILEARN_LLM_PROVIDER:-}
+      ILEARN_LLM_BASE_URL: ${ILEARN_LLM_BASE_URL:-}
+      ILEARN_LLM_API_KEY: ${ILEARN_LLM_API_KEY:-}
+      ILEARN_LLM_MODEL: ${ILEARN_LLM_MODEL:-}
+    volumes:
+      - ./data:/app/data
